@@ -6,11 +6,16 @@
   "minAppVersion": "0.11.0",
   "description": "Deterministic procedural grass scene effect.",
   "author": "Art.Works! Studio",
+  "runtime": {
+    "sandbox": {
+      "sceneEffects": "./dist/sandbox.js"
+    }
+  },
   "contributes": {
     "sceneEffects": [
       {
         "id": "scene-grass",
-        "provider": "./dist/index.js"
+        "provider": "./dist/sandbox.js"
       }
     ]
   },

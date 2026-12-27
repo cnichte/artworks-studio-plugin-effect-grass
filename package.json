@@ -4,9 +4,9 @@
   "type": "module",
   "private": false,
   "description": "Public scene-effect plugin for deterministic grass rendering in Art.Works! Studio.",
-  "main": "./dist/index.js",
+  "main": "./dist/sandbox.js",
   "exports": {
-    ".": "./dist/index.js"
+    ".": "./dist/sandbox.js"
   },
   "license": "MIT",
   "repository": {
