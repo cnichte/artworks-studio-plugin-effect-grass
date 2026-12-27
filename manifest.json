@@ -1,0 +1,18 @@
+{
+  "$schema": "https://artworks.studio/schemas/plugin-manifest.json",
+  "id": "artworks-studio-plugin-effect-grass",
+  "name": "Scene Grass",
+  "version": "0.1.0",
+  "minAppVersion": "0.11.0",
+  "description": "Deterministic procedural grass scene effect.",
+  "author": "Art.Works! Studio",
+  "contributes": {
+    "sceneEffects": [
+      {
+        "id": "scene-grass",
+        "provider": "./dist/index.js"
+      }
+    ]
+  },
+  "permissions": []
+}

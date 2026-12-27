@@ -1,0 +1,22 @@
+{
+  "name": "@artworks-studio/artworks-studio-plugin-effect-grass",
+  "version": "0.1.0",
+  "type": "module",
+  "private": false,
+  "description": "Public scene-effect plugin for deterministic grass rendering in Art.Works! Studio.",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cnichte/artworks-studio-plugin-effect-grass.git"
+  },
+  "files": [
+    "src",
+    "dist",
+    "manifest.json",
+    "README.md"
+  ]
+}
