@@ -1,4 +1,14 @@
 // apps/artworks-3d-viewer-runtime/dist/scene-effects/environment-area.js
+function resolveViewerEnvironmentCellSize(bounds, requestedSize, maxCells) {
+  if (!Number.isFinite(requestedSize) || requestedSize <= 0 || !Number.isSafeInteger(maxCells) || maxCells < 4 || ![bounds.minX, bounds.maxX, bounds.minZ, bounds.maxZ].every(Number.isFinite) || bounds.maxX <= bounds.minX || bounds.maxZ <= bounds.minZ) {
+    throw new RangeError("Invalid environment cell budget");
+  }
+  let size = Math.max(requestedSize, Math.sqrt((bounds.maxX - bounds.minX) * (bounds.maxZ - bounds.minZ) / maxCells));
+  const count = () => (Math.ceil(bounds.maxX / size) - Math.floor(bounds.minX / size)) * (Math.ceil(bounds.maxZ / size) - Math.floor(bounds.minZ / size));
+  while (count() > maxCells)
+    size *= 1.05;
+  return size;
+}
 function finite(value) {
   return typeof value === "number" && Number.isFinite(value);
 }
@@ -282,7 +292,7 @@ function createGrass(context, config, instance) {
     segment,
     area,
     { seed, instanceId: instance.instanceId, segmentId: context.environmentSegment?.segmentId ?? "flat-segment" },
-    0.9,
+    resolveViewerEnvironmentCellSize(segment, 0.9, 2400),
     qualityRatio
   );
   const blades = cells.flatMap((cell, index) => {

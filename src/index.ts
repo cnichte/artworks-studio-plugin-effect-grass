@@ -1,5 +1,6 @@
 import {
   generateViewerEnvironmentContentCells,
+  resolveViewerEnvironmentCellSize,
   type ViewerEnvironmentAreaBounds,
   type ViewerEnvironmentAreaSpec,
   type ViewerSceneEffect,
@@ -90,7 +91,7 @@ function createGrass(
     segment,
     area,
     { seed, instanceId: instance.instanceId, segmentId: context.environmentSegment?.segmentId ?? 'flat-segment' },
-    0.9,
+    resolveViewerEnvironmentCellSize(segment, 0.9, 2400),
     qualityRatio
   )
   const blades = cells.flatMap((cell, index) => {
